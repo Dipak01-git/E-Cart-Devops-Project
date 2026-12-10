@@ -31,12 +31,12 @@ resource "aws_instance" "web" {
   iam_instance_profile        = aws_iam_instance_profile.ec2.name
   associate_public_ip_address = true
 
-  user_data ={ <<-EOF
+  user_data = <<-EOF
     #!/bin/bash
     set -euxo pipefail
     dnf install -y docker git
     systemctl enable --now docker
-    usermod -aG docker ec2-user
+    
   EOF
 }
   metadata_options {
