@@ -31,6 +31,14 @@ resource "aws_instance" "web" {
   iam_instance_profile        = aws_iam_instance_profile.ec2.name
   associate_public_ip_address = true
 
+  user_data = <<-EOF
+    #!/bin/bash
+    set -euxo pipefail
+    dnf install -y docker git
+    systemctl enable --now docker
+    usermod -aG docker ec2-user
+  EOF
+
   metadata_options {
     http_endpoint = "enabled"
     http_tokens   = "required"
@@ -41,14 +49,6 @@ resource "aws_instance" "web" {
     volume_size           = 10
     encrypted             = true
     delete_on_termination = true
-  }
-user_data = <<-EOF
-  #!/bin/bash
-  set -euxo pipefail
-  dnf install -y docker git
-  systemctl enable --now docker
-  usermod -aG docker ec2-user
-EOF
   }
 
   tags = {
