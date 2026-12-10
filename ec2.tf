@@ -41,7 +41,7 @@ resource "aws_instance" "web" {
     volume_size           = 10
     encrypted             = true
     delete_on_termination = true
-
+}
 user_data = <<-EOF
   #!/bin/bash
   set -euxo pipefail
