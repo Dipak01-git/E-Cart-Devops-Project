@@ -32,13 +32,13 @@ resource "aws_instance" "web" {
   associate_public_ip_address = true
 
   user_data = <<-EOF
-    #!/bin/bash
-    set -euxo pipefail
-    dnf install -y docker git
-    systemctl enable --now docker
-    
-  EOF
-}
+#!/bin/bash
+set -euxo pipefail
+dnf install -y docker git
+systemctl enable --now docker
+usermod -aG docker ec2-user
+EOF
+
   metadata_options {
     http_endpoint = "enabled"
     http_tokens   = "required"
